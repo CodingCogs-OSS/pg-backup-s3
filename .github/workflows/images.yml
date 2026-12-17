@@ -1,4 +1,4 @@
-name: images
+name: Build & Push images
 
 on:
   schedule:

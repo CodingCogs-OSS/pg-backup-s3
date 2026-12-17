@@ -30,7 +30,10 @@ MSYS_NO_PATHCONV=1 docker run --rm -v //var/run/docker.sock:/var/run/docker.sock
 
 | ID | Severity | Package | Where | Why not fixed | What fixes it |
 |---|---|---|---|---|---|
-| CVE-2026-115557 | Critical | python 3.14.8 | `/usr/local/aws-cli/v2/*/dist/libpython3.14.so.1.0` (AWS CLI v2 bundle, all images) | The AWS CLI installer ships its own CPython; we install the latest AWS release unmodified. | An AWS CLI release bundling Python 3.14.10 or newer. The next scheduled build picks it up. |
+| CVE-2026-119170 | High | python 3.14.10 | `/usr/local/aws-cli/v2/*/dist/libpython3.14.so.1.0` (AWS CLI v2 bundle, all images) | The AWS CLI installer ships its own CPython; we install the latest AWS release unmodified. AWS CLI 2.44.2 still bundles 3.14.10. | An AWS CLI release bundling Python 3.14.11 or newer. The next scheduled build picks it up. |
+| GO-2026-7051 | High | golang.org/x/net v0.61.0 | `/usr/local/bin/mongodump`, `/usr/local/bin/mongorestore` (mongo image only) | mongo-tools pins x/net v0.61.0 in 100.20.0 and still in 100.20.1; we build the tools release unmodified. | A mongo-tools release with x/net 0.64.0 or newer, then a bump of `MONGO_TOOLS_VERSION`/`MONGO_TOOLS_COMMIT`. |
+
+CVE-2026-115557 (python 3.14.8, Critical) was removed on 2026-12-17: the AWS CLI bundle now ships Python 3.14.10, which fixes it. The two entries above were added the same day; they had failed every scheduled run since 2026-11-19.
 
 ## Other remaining Critical/High findings
 

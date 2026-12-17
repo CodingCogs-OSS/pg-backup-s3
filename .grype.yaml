@@ -3,8 +3,13 @@
 # is documented in technical_debt.md ("Ignored fixable findings"); keep the two
 # lists in sync. CI fails on fixable Critical/High findings not listed here.
 ignore:
-  - vulnerability: CVE-2026-115557
+  - vulnerability: CVE-2026-119170
     package:
       name: python
       location: "/usr/local/aws-cli/**"
-    reason: "CPython 3.14.8 bundled in the AWS CLI v2 installer; fixed when AWS ships a bundle with Python 3.14.10 or newer. See technical_debt.md#ignored-fixable-findings-grypeyaml"
+    reason: "CPython 3.14.10 bundled in the AWS CLI v2 installer; fixed when AWS ships a bundle with Python 3.14.11 or newer. See technical_debt.md#ignored-fixable-findings-grypeyaml"
+  - vulnerability: GO-2026-7051
+    package:
+      name: golang.org/x/net
+      location: "/usr/local/bin/mongo*"
+    reason: "golang.org/x/net v0.61.0 pinned by mongo-tools 100.20.0 (still pinned in 100.20.1) in mongodump/mongorestore; fixed by a mongo-tools release with x/net 0.64.0 or newer. See technical_debt.md#ignored-fixable-findings-grypeyaml"
